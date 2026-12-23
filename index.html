@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -425,4 +424,240 @@
                     </svg>
                 </div>
 
-                <!-- Sp
+                <!-- Speech Bubble -->
+                <div class="speech-bubble rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 max-w-[230px] sm:max-w-[260px] text-left">
+                    <p id="speechText" class="text-[#4a2e2e] font-bold text-sm sm:text-base leading-relaxed">
+                        စိတ်ပြေပေးပါနော်... 🥺❤️
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Interactive Buttons -->
+            <div class="flex items-center justify-center gap-3 sm:gap-5 min-h-[64px] px-1">
+                <button
+                    id="yesBtn"
+                    class="btn-yes text-white font-bold text-base sm:text-lg px-6 py-3 rounded-full cursor-pointer whitespace-nowrap z-20"
+                >
+                    စိတ်ပြေပြီ (Yes) 💖
+                </button>
+
+                <button
+                    id="noBtn"
+                    class="btn-no font-bold text-sm sm:text-base px-5 py-3 rounded-full cursor-pointer whitespace-nowrap z-30"
+                >
+                    မပြေဘူး (No) 🏃
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Screen 2: Success Celebration Section (Hidden Initially) -->
+        <div id="successSection" class="hidden flex-col items-center">
+
+            <!-- Joyful Blushing Bear SVG -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mb-2">
+                <svg viewBox="0 0 180 180" class="w-full h-full bear-bounce" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="48" cy="48" r="19" fill="#c9936d" />
+                    <circle cx="48" cy="48" r="10" fill="#f7cad0" />
+                    <circle cx="132" cy="48" r="19" fill="#c9936d" />
+                    <circle cx="132" cy="48" r="10" fill="#f7cad0" />
+                    <ellipse cx="90" cy="136" rx="42" ry="32" fill="#d9a57e" />
+                    <ellipse cx="90" cy="140" rx="24" ry="20" fill="#fff0e5" />
+                    <ellipse cx="90" cy="84" rx="52" ry="44" fill="#d9a57e" />
+                    <ellipse cx="90" cy="98" rx="21" ry="15" fill="#fff0e5" />
+                    <!-- Happy Blush -->
+                    <ellipse cx="52" cy="96" rx="12" ry="7.5" fill="#ff758f" opacity="0.72" />
+                    <ellipse cx="128" cy="96" rx="12" ry="7.5" fill="#ff758f" opacity="0.72" />
+                    <!-- Smiling Curved Eyes -->
+                    <path d="M56 83 Q66 71 76 83" stroke="#4a2e19" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path d="M104 83 Q114 71 124 83" stroke="#4a2e19" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <ellipse cx="90" cy="92" rx="6" ry="4.5" fill="#4a2e19" />
+                    <path d="M78 101 Q90 113 102 101" stroke="#4a2e19" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                    <!-- Hugging Big Heart -->
+                    <path d="M90 124 C83 111 63 114 66 132 C69 144 90 157 90 157 C90 157 111 144 114 132 C117 114 97 111 90 124Z" fill="#ff477e" />
+                </svg>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-bold text-[#d6336c] leading-relaxed mb-5 px-2">
+                ယေးးး! စိတ်ပြေသွားပြီ 💕<br>ကိုကို့ ခလေးလေးကို အများကြီးချစ်တယ်နော်
+            </h2>
+
+            <button
+                id="replayBtn"
+                class="px-5 py-2.5 bg-white hover:bg-pink-50 text-[#d6336c] border-2 border-[#ffc2d1] font-bold text-sm rounded-full shadow-sm transition active:scale-95 cursor-pointer"
+            >
+                ပြန်စကြည့်မယ် 🔄
+            </button>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-7 pt-3 border-t border-pink-200/70">
+            <div class="inline-block bg-white/80 px-4 py-1.5 rounded-full shadow-sm border border-pink-100">
+                <p class="text-xs sm:text-sm font-bold text-[#5c3d46]">
+                    ခလေးလေးတစ်ယောက်တည်းအတွက် သီးသန့် 💖
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        const apologySection = document.getElementById('apologySection');
+        const successSection = document.getElementById('successSection');
+        const speechText = document.getElementById('speechText');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const replayBtn = document.getElementById('replayBtn');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // Cute pleading messages cycled in the speech bubble
+        const pleadingMessages = [
+            "တကယ်ကြီး မပြေဘူးလား 😢",
+            "ကိုကို့ကို သနားပါအုံးနော် 🥺",
+            "မပြေမချင်း လိုက်ချော့မှာနော် 💕",
+            "ခလေးလေးက သဘောကောင်းပါတယ် ✨",
+            "ပြန်စဉ်းစားပေးပါဦးနော်... ❤️"
+        ];
+
+        let yesScale = 1;
+        let msgIndex = 0;
+        let confettiTimer = null;
+
+        // Live preview photo upload handlers
+        function setupPhotoUpload(inputId, imgId, placeholderId) {
+            const input = document.getElementById(inputId);
+            const img = document.getElementById(imgId);
+            const placeholder = document.getElementById(placeholderId);
+
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    img.src = ev.target.result;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        setupPhotoUpload('uploadPhoto1', 'imgPhoto1', 'placeholder1');
+        setupPhotoUpload('uploadPhoto2', 'imgPhoto2', 'placeholder2');
+
+        // Create floating background hearts & sparkles
+        function createBackgroundHearts() {
+            const symbols = ['💖', '💗', '💕', '🩷', '✨', '🌸'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('span');
+                el.classList.add('bg-heart');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 16 + 13) + 'px';
+                el.style.animationDuration = (Math.random() * 7 + 8) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                heartsContainer.appendChild(el);
+            }
+        }
+
+        // Move 'No' button to a random safe spot inside the viewport
+        function moveNoButton(e) {
+            if (e && e.type === 'touchstart') {
+                e.preventDefault();
+            }
+
+            // Update speech bubble with next pleading text
+            speechText.textContent = pleadingMessages[msgIndex % pleadingMessages.length];
+            msgIndex++;
+
+            // Grow the 'Yes' button slightly each time
+            yesScale = Math.min(yesScale + 0.08, 1.45);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Switch 'No' button to fixed positioning so it moves smoothly across screen
+            if (noBtn.style.position !== 'fixed') {
+                noBtn.style.position = 'fixed';
+            }
+
+            const padding = 20;
+            const btnW = noBtn.offsetWidth || 130;
+            const btnH = noBtn.offsetHeight || 48;
+
+            const maxX = Math.max(padding, window.innerWidth - btnW - padding);
+            const maxY = Math.max(padding, window.innerHeight - btnH - padding);
+
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        // Spawn falling heart confetti
+        function spawnConfettiBurst(count = 20) {
+            const symbols = ['💖', '💕', '❤️', '🩷', '✨', '🎉', '🌸'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.classList.add('confetti');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = '-25px';
+                el.style.fontSize = (Math.random() * 18 + 15) + 'px';
+                el.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5200);
+            }
+        }
+
+        function startCelebration() {
+            spawnConfettiBurst(40);
+            if (confettiTimer) clearInterval(confettiTimer);
+            confettiTimer = setInterval(() => spawnConfettiBurst(8), 1100);
+        }
+
+        function stopCelebration() {
+            if (confettiTimer) {
+                clearInterval(confettiTimer);
+                confettiTimer = null;
+            }
+        }
+
+        // Listeners for 'No' button
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+        noBtn.addEventListener('click', moveNoButton);
+
+        // Listener for 'Yes' button
+        yesBtn.addEventListener('click', () => {
+            apologySection.classList.add('hidden');
+            noBtn.style.display = 'none';
+            successSection.classList.remove('hidden');
+            successSection.classList.add('flex', 'fade-in');
+            startCelebration();
+        });
+
+        // Listener for Replay button
+        replayBtn.addEventListener('click', () => {
+            stopCelebration();
+            yesScale = 1;
+            msgIndex = 0;
+
+            yesBtn.style.transform = 'scale(1)';
+            speechText.textContent = 'စိတ်ပြေပေးပါနော်... 🥺❤️';
+            noBtn.style.position = '';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            noBtn.style.display = '';
+
+            successSection.classList.add('hidden');
+            successSection.classList.remove('flex', 'fade-in');
+            apologySection.classList.remove('hidden');
+            apologySection.classList.add('fade-in');
+        });
+
+        window.addEventListener('load', createBackgroundHearts);
+    </script>
+</body>
+</html>
