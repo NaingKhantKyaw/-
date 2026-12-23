@@ -1,180 +1,441 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Telegram Snake Game</title>
-  <!-- Telegram WebApp SDK -->
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--tg-theme-bg-color, #1a1a2e);
-      color: var(--tg-theme-text-color, #ffffff);
-      font-family: sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      overflow: hidden;
-    }
-    .header {
-      margin-bottom: 10px;
-      font-size: 20px;
-      font-weight: bold;
-    }
-    canvas {
-      background-color: #16213e;
-      border: 3px solid #0f3460;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    }
-    .controls {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 60px);
-      gap: 10px;
-    }
-    .btn {
-      width: 60px;
-      height: 60px;
-      font-size: 24px;
-      background-color: #0f3460;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-    }
-    .btn:active {
-      background-color: #e94560;
-    }
-    .empty { visibility: hidden; }
-  </style>
-</head>
-<body>
-
-  <div class="header">Score: <span id="score">0</span></div>
-  <canvas id="gameCanvas" width="300" height="300"></canvas>
-
-  <!-- ဖုန်းအတွက် နှိပ်ရမည့် ခလုတ်များ -->
-  <div class="controls">
-    <div class="empty"></div>
-    <button class="btn" onclick="changeDirection('UP')">▲</button>
-    <div class="empty"></div>
-    <button class="btn" onclick="changeDirection('LEFT')">◀</button>
-    <button class="btn" onclick="changeDirection('DOWN')">▼</button>
-    <button class="btn" onclick="changeDirection('RIGHT')">▶</button>
-  </div>
-
-  <script>
-    // Telegram App ကို အသင့်ပြင်ဆင်ခြင်း
-    const tg = window.Telegram.WebApp;
-    tg.expand(); // မျက်နှာပြင်အပြည့် ဖွင့်ရန်
-
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const scoreElement = document.getElementById("score");
-
-    const box = 15; // မြွေနှင့် အစာ အရွယ်အစား
-    const canvasSize = 300;
-    let score = 0;
-
-    let snake = [{ x: 150, y: 150 }];
-    let food = generateFood();
-    let d = "RIGHT"; // စတင်သွားမည့် ဦးတည်ချက်
-
-    // Keyboard (ကွန်ပျူတာ) အတွက်
-    document.addEventListener("keydown", (event) => {
-      if (event.keyCode == 37) changeDirection("LEFT");
-      else if (event.keyCode == 38) changeDirection("UP");
-      else if (event.keyCode == 39) changeDirection("RIGHT");
-      else if (event.keyCode == 40) changeDirection("DOWN");
-    });
-
-    function changeDirection(newDir) {
-      if (newDir == "LEFT" && d != "RIGHT") d = "LEFT";
-      else if (newDir == "UP" && d != "DOWN") d = "UP";
-      else if (newDir == "RIGHT" && d != "LEFT") d = "RIGHT";
-      else if (newDir == "DOWN" && d != "UP") d = "DOWN";
-    }
-
-    function generateFood() {
-      return {
-        x: Math.floor(Math.random() * (canvasSize / box)) * box,
-        y: Math.floor(Math.random() * (canvasSize / box)) * box
-      };
-    }
-
-    function collision(head, array) {
-      for (let i = 0; i < array.length; i++) {
-        if (head.x == array[i].x && head.y == array[i].y) return true;
-      }
-      return false;
-    }
-
-    function draw() {
-      // နောက်ခံ ရှင်းလင်းခြင်း
-      ctx.fillStyle = "#16213e";
-      ctx.fillRect(0, 0, canvasSize, canvasSize);
-
-      // မြွေကို ဆွဲခြင်း
-      for (let i = 0; i < snake.length; i++) {
-        ctx.fillStyle = (i == 0) ? "#4ecca3" : "#45b293";
-        ctx.fillRect(snake[i].x, snake[i].y, box - 1, box - 1);
-      }
-
-      // အစာကို ဆွဲခြင်း
-      ctx.fillStyle = "#e94560";
-      ctx.fillRect(food.x, food.y, box - 1, box - 1);
-
-      let snakeX = snake[0].x;
-      let snakeY = snake[0].y;
-
-      if (d == "LEFT") snakeX -= box;
-      if (d == "UP") snakeY -= box;
-      if (d == "RIGHT") snakeX += box;
-      if (d == "DOWN") snakeY += box;
-
-      // အစာစားမိလျှင်
-      if (snakeX == food.x && snakeY == food.y) {
-        score++;
-        scoreElement.innerText = score;
-        food = generateFood();
-      } else {
-        snake.pop();
-      }
-
-      let newHead = { x: snakeX, y: snakeY };
-
-      // နံရံ သို့မဟုတ် ကိုယ်တိုင် တိုက်မိလျှင် Game Over
-      if (
-        snakeX < 0 || snakeY < 0 ||
-        snakeX >= canvasSize || snakeY >= canvasSize ||
-        collision(newHead, snake)
-      ) {
-        clearInterval(game);
-        if (tg.showAlert) {
-          tg.showAlert("Game Over! ရမှတ်: " + score, () => {
-            location.reload(); // ပြန်စရန်
-          });
-        } else {
-          alert("Game Over! ရမှတ်: " + score);
-          location.reload();
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>စိတ်ဆိုးပြေပါတော့နော် 🥺</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Padauk & Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
+            background: linear-gradient(135deg, #ffe6eb 0%, #fff5f0 50%, #ffdbe6 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
         }
-        return;
-      }
 
-      snake.unshift(newHead);
-    }
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
 
-    // ဂိမ်းအမြန်နှုန်း (120ms တစ်ခါ run မည်)
-    let game = setInterval(draw, 120);
-  </script>
+        .bg-heart {
+            position: absolute;
+            bottom: -10vh;
+            color: #ff8fa3;
+            opacity: 0.4;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Cute Bear Animations */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes sadWobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+
+        @keyframes tearDrop {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(18px) scale(1.1); opacity: 0; }
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .bear-sad {
+            animation: sadWobble 2.5s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        .bear-happy {
+            animation: gentleBounce 1.2s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        .tear {
+            animation: tearDrop 2s ease-in infinite;
+        }
+
+        .tear-delay {
+            animation: tearDrop 2s ease-in 1s infinite;
+        }
+
+        .heart-beat {
+            animation: pulseHeart 1s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Card styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 192, 203, 0.6);
+            box-shadow: 0 20px 50px rgba(255, 117, 143, 0.22);
+        }
+
+        /* Button transitions */
+        #yesBtn {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+        }
+
+        #noBtn {
+            transition: left 0.2s cubic-bezier(0.25, 1, 0.5, 1), top 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.15s;
+        }
+
+        /* Celebratory confetti & hearts */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.6);
+                opacity: 0;
+            }
+        }
+
+        /* Smooth fade transition for screen switch */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.92) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 select-none">
+
+    <!-- Floating Background Hearts -->
+    <div id="heartsContainer" class="hearts-container"></div>
+
+    <!-- Main Card -->
+    <main class="glass-card relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-8 text-center">
+        
+        <!-- Screen 1: Apology Screen -->
+        <div id="apologyScreen" class="fade-in flex flex-col items-center">
+            <!-- Cute Sad Bear Inline SVG -->
+            <div class="w-40 h-40 sm:w-44 sm:h-44 mb-2 flex items-center justify-center">
+                <svg viewBox="0 0 200 200" class="w-full h-full bear-sad" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Soft Shadow -->
+                    <ellipse cx="100" cy="175" rx="52" ry="10" fill="#f9d5df" />
+                    <!-- Ears -->
+                    <circle cx="55" cy="60" r="22" fill="#e6be9a" />
+                    <circle cx="55" cy="60" r="12" fill="#f7cad0" />
+                    <circle cx="145" cy="60" r="22" fill="#e6be9a" />
+                    <circle cx="145" cy="60" r="12" fill="#f7cad0" />
+                    <!-- Body -->
+                    <ellipse cx="100" cy="145" rx="46" ry="34" fill="#e6be9a" />
+                    <ellipse cx="100" cy="148" rx="28" ry="22" fill="#fff0e5" />
+                    <!-- Head -->
+                    <ellipse cx="100" cy="95" rx="58" ry="48" fill="#e6be9a" />
+                    <!-- Muzzle -->
+                    <ellipse cx="100" cy="110" rx="24" ry="17" fill="#fff0e5" />
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="62" cy="108" rx="11" ry="7" fill="#ff99ac" opacity="0.6" />
+                    <ellipse cx="138" cy="108" rx="11" ry="7" fill="#ff99ac" opacity="0.6" />
+                    <!-- Pleading Sad Eyebrows -->
+                    <path d="M62 78 Q72 72 80 78" stroke="#6b4423" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(-12 71 75)" />
+                    <path d="M120 78 Q128 72 138 78" stroke="#6b4423" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(12 129 75)" />
+                    <!-- Big Puppy Eyes -->
+                    <circle cx="72" cy="92" r="9.5" fill="#4a2e19" />
+                    <circle cx="69" cy="89" r="3.5" fill="#ffffff" />
+                    <circle cx="75" cy="95" r="1.5" fill="#ffffff" />
+                    <circle cx="128" cy="92" r="9.5" fill="#4a2e19" />
+                    <circle cx="125" cy="89" r="3.5" fill="#ffffff" />
+                    <circle cx="131" cy="95" r="1.5" fill="#ffffff" />
+                    <!-- Animated Tears -->
+                    <path class="tear" d="M64 100 Q60 107 64 111 Q68 107 64 100Z" fill="#7bdff2" />
+                    <path class="tear-delay" d="M136 100 Q132 107 136 111 Q140 107 136 100Z" fill="#7bdff2" />
+                    <!-- Nose & Sad Mouth -->
+                    <ellipse cx="100" cy="105" rx="6.5" ry="5" fill="#4a2e19" />
+                    <path d="M92 117 Q100 112 108 117" stroke="#4a2e19" stroke-width="3" fill="none" stroke-linecap="round" />
+                    <!-- Paws holding together apologetically -->
+                    <ellipse cx="83" cy="145" rx="13" ry="11" fill="#d9ab82" />
+                    <ellipse cx="117" cy="145" rx="13" ry="11" fill="#d9ab82" />
+                    <!-- Tiny broken/pleading heart between paws -->
+                    <path d="M100 143 C97 137 89 138 91 145 C92 149 100 154 100 154 C100 154 108 149 109 145 C111 138 103 137 100 143Z" fill="#ff758f" />
+                </svg>
+            </div>
+
+            <!-- Heading -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#d6336c] mb-3 leading-snug">
+                ကိုကို့ ခလေးလေးယေ...<br>စိတ်ဆိုးပြေပါတော့နော် 🥺
+            </h1>
+
+            <!-- Subtext -->
+            <p class="text-[#6d4c5c] text-base sm:text-lg leading-relaxed mb-8 px-1">
+                ကိုကိုမှားသွားပါတယ်ဗျာ... နောက်တစ်ခါ မဖြစ်စေရပါဘူး။ စိတ်ပြေပြီလားဟင်?
+            </p>
+
+            <!-- Buttons Area -->
+            <div class="flex items-center justify-center gap-4 w-full min-h-[56px]">
+                <button 
+                    id="yesBtn"
+                    class="px-6 py-3 bg-gradient-to-r from-[#ff6b8b] to-[#ff477e] hover:from-[#ff5c7f] hover:to-[#f73872] text-white font-bold text-base sm:text-lg rounded-2xl shadow-lg shadow-pink-300/60 active:scale-95 cursor-pointer z-20 whitespace-nowrap"
+                >
+                    စိတ်ပြေပြီ 💖
+                </button>
+
+                <button 
+                    id="noBtn"
+                    class="px-5 py-3 bg-white/90 text-[#7a6b73] border-2 border-[#e5d5dc] hover:border-[#ffb3c1] font-semibold text-base sm:text-lg rounded-2xl shadow-sm cursor-pointer z-30 whitespace-nowrap"
+                >
+                    မပြေဘူး 😤
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Success Screen (Hidden Initially) -->
+        <div id="successScreen" class="hidden flex-col items-center">
+            <!-- Cute Happy Blushing Bear SVG -->
+            <div class="w-44 h-44 sm:w-48 sm:h-48 mb-2 flex items-center justify-center">
+                <svg viewBox="0 0 200 200" class="w-full h-full bear-happy" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Floating Little Hearts -->
+                    <g class="heart-beat">
+                        <path d="M38 62 C33 52 20 55 23 65 C25 72 38 80 38 80 C38 80 51 72 53 65 C56 55 43 52 38 62Z" fill="#ff477e" opacity="0.85"/>
+                        <path d="M164 56 C160 48 150 50 152 58 C154 63 164 70 164 70 C164 70 174 63 176 58 C178 50 168 48 164 56Z" fill="#ff758f" opacity="0.9"/>
+                    </g>
+                    <!-- Soft Shadow -->
+                    <ellipse cx="100" cy="178" rx="52" ry="10" fill="#f9d5df" />
+                    <!-- Ears -->
+                    <circle cx="56" cy="58" r="22" fill="#e6be9a" />
+                    <circle cx="56" cy="58" r="12" fill="#f7cad0" />
+                    <circle cx="144" cy="58" r="22" fill="#e6be9a" />
+                    <circle cx="144" cy="58" r="12" fill="#f7cad0" />
+                    <!-- Body -->
+                    <ellipse cx="100" cy="145" rx="48" ry="35" fill="#e6be9a" />
+                    <ellipse cx="100" cy="148" rx="28" ry="22" fill="#fff0e5" />
+                    <!-- Head -->
+                    <ellipse cx="100" cy="94" rx="58" ry="48" fill="#e6be9a" />
+                    <!-- Muzzle -->
+                    <ellipse cx="100" cy="109" rx="24" ry="17" fill="#fff0e5" />
+                    <!-- Bright Rosy Blush -->
+                    <ellipse cx="60" cy="106" rx="13" ry="8" fill="#ff758f" opacity="0.7" />
+                    <ellipse cx="140" cy="106" rx="13" ry="8" fill="#ff758f" opacity="0.7" />
+                    <!-- Happy Curved Eyes -->
+                    <path d="M62 91 Q72 79 82 91" stroke="#4a2e19" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                    <path d="M118 91 Q128 79 138 91" stroke="#4a2e19" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                    <!-- Nose & Big Smile -->
+                    <ellipse cx="100" cy="103" rx="6.5" ry="5" fill="#4a2e19" />
+                    <path d="M88 112 Q100 124 112 112" stroke="#4a2e19" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                    <!-- Arms hugging a big heart -->
+                    <ellipse cx="70" cy="143" rx="15" ry="12" fill="#d9ab82" transform="rotate(-18 70 143)" />
+                    <ellipse cx="130" cy="143" rx="15" ry="12" fill="#d9ab82" transform="rotate(18 130 143)" />
+                    <!-- Big Heart Being Hugged -->
+                    <g class="heart-beat">
+                        <path d="M100 133 C92 118 68 122 72 142 C75 156 100 170 100 170 C100 170 125 156 128 142 C132 122 108 118 100 133Z" fill="#ff477e" />
+                        <ellipse cx="86" cy="134" rx="5" ry="3" fill="#ffffff" opacity="0.45" transform="rotate(-25 86 134)"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Success Heading -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#d6336c] mb-3 leading-snug">
+                yayy! ကျေးဇူးပါ ကိုကို့ ခလေးလေးယေ 🥰
+            </h1>
+
+            <!-- Success Message -->
+            <p class="text-[#6d4c5c] text-base sm:text-lg leading-relaxed mb-8 px-1">
+                စိတ်ပြေပေးလို့ အရမ်းချစ်တယ်နော်။ မုန့်အများကြီး ဝယ်ကျွေးမယ်။ ❤️
+            </p>
+
+            <!-- Replay Button -->
+            <button 
+                id="replayBtn"
+                class="px-6 py-2.5 bg-white/90 hover:bg-pink-50 text-[#d6336c] border-2 border-[#ffc2d1] font-semibold text-sm sm:text-base rounded-2xl shadow-sm transition active:scale-95 cursor-pointer"
+            >
+                ပြန်စမ်းကြည့်မယ် 🔄
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const apologyScreen = document.getElementById('apologyScreen');
+        const successScreen = document.getElementById('successScreen');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const replayBtn = document.getElementById('replayBtn');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // Cute begging messages for the escaping 'No' button
+        const noTexts = [
+            "မနှိပ်ပါနဲ့",
+            "တကယ်ကြီးလား?",
+            "စိတ်ဆိုးပြေပါနော်",
+            "ပြန်စဉ်းစားပါဦး",
+            "ချစ်တယ်လေ",
+            "ဟင့်... မပြေးနဲ့လေ"
+        ];
+
+        let dodgeCount = 0;
+        let yesScale = 1;
+        let lastTextIndex = -1;
+
+        // Create continuous floating background hearts
+        function createBackgroundHearts() {
+            const heartSymbols = ['💖', '💗', '💓', '💕', '🩷', '🤍'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('bg-heart');
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                heart.style.animationDuration = (Math.random() * 7 + 8) + 's';
+                heart.style.animationDelay = (Math.random() * 8) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Move the 'No' button to a random safe position inside the viewport
+        function moveNoButton(e) {
+            if (e && e.type === 'touchstart') {
+                e.preventDefault(); // Prevent accidental click on mobile touch
+            }
+
+            dodgeCount++;
+
+            // Pick a random begging text (avoid immediate repeat)
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * noTexts.length);
+            } while (randomIndex === lastTextIndex && noTexts.length > 1);
+            lastTextIndex = randomIndex;
+            noBtn.textContent = noTexts[randomIndex];
+
+            // Slightly grow the 'Yes' button each time
+            yesScale = Math.min(yesScale + 0.08, 1.55);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Switch 'No' button to fixed positioning so it can jump freely within viewport
+            if (noBtn.style.position !== 'fixed') {
+                noBtn.style.position = 'fixed';
+            }
+
+            const padding = 20;
+            const btnWidth = noBtn.offsetWidth || 120;
+            const btnHeight = noBtn.offsetHeight || 48;
+
+            const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+            const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        // Trigger celebratory shower of hearts & confetti
+        function launchCelebration() {
+            const symbols = ['💖', '💕', '🎉', '✨', '🩷', '❤️', '🌸', '🥰'];
+            const totalParticles = 60;
+
+            for (let i = 0; i < totalParticles; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.classList.add('confetti');
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.top = '-25px';
+                    el.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                    el.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+                    document.body.appendChild(el);
+
+                    // Clean up DOM element after animation finishes
+                    setTimeout(() => {
+                        el.remove();
+                    }, 5200);
+                }, i * 50);
+            }
+        }
+
+        // Handle 'No' button events (desktop hover/click & mobile touch)
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+        noBtn.addEventListener('click', moveNoButton);
+
+        // Handle 'Yes' button click
+        yesBtn.addEventListener('click', () => {
+            apologyScreen.classList.add('hidden');
+            noBtn.style.display = 'none';
+            successScreen.classList.remove('hidden');
+            successScreen.classList.add('flex', 'fade-in');
+            launchCelebration();
+        });
+
+        // Handle Replay button click
+        replayBtn.addEventListener('click', () => {
+            dodgeCount = 0;
+            yesScale = 1;
+            lastTextIndex = -1;
+
+            yesBtn.style.transform = 'scale(1)';
+            noBtn.textContent = 'မပြေဘူး 😤';
+            noBtn.style.position = '';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            noBtn.style.display = '';
+
+            successScreen.classList.add('hidden');
+            successScreen.classList.remove('flex', 'fade-in');
+            apologyScreen.classList.remove('hidden');
+            apologyScreen.classList.add('fade-in');
+        });
+
+        // Initialize background hearts on load
+        window.addEventListener('load', createBackgroundHearts);
+    </script>
 </body>
 </html>
+```
