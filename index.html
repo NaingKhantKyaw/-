@@ -4,30 +4,194 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>စိတ်ဆိုးပြေပါတော့နော် 🥺</title>
+    <title>ကိုကို့ ခလေးလေးယေ... စိတ်မဆိုးပါနဲ့တော့နော် 🥺</title>
+
+    <!-- Open Graph Meta Tags for Cute Link Previews -->
+    <meta property="og:title" content="ကိုကို့ ခလေးလေးယေ... စိတ်မဆိုးပါနဲ့တော့နော် 🥺💖">
+    <meta property="og:description" content="ကိုကိုမှားသွားပါတယ်ဗျာ... ဝင်ကြည့်ပြီး စိတ်ပြေပေးပါဦးနော် 🥰">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#ffd6e0">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Padauk & Noto Sans Myanmar -->
+
+    <!-- Google Fonts: Padauk, Noto Sans Myanmar & Caveat (for Polaroid captions) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+Myanmar:wght@400;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
     <style>
+        /* Typography & Background Theme */
         body {
             font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
-            background: linear-gradient(135deg, #ffe6eb 0%, #fff5f0 50%, #ffdbe6 100%);
+            background: radial-gradient(circle at top left, #ffeef2 0%, #ffdce5 45%, #ffe6ee 100%);
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             touch-action: manipulation;
+            color: #4a2e2e;
         }
 
-        /* Floating hearts background */
+        .handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Bubbly Pink/White-Outlined Headline */
+        .bubbly-title {
+            color: #ff4d79;
+            font-weight: 800;
+            text-shadow:
+                -3px -3px 0 #ffffff,
+                 3px -3px 0 #ffffff,
+                -3px  3px 0 #ffffff,
+                 3px  3px 0 #ffffff,
+                 0px  4px 0 #ffffff,
+                 0px  8px 18px rgba(255, 77, 121, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Pastel Poster Card */
+        .poster-card {
+            background: rgba(255, 246, 248, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 3px solid #ffffff;
+            box-shadow:
+                0 20px 50px rgba(255, 117, 143, 0.22),
+                inset 0 0 0 2px rgba(255, 194, 209, 0.5);
+        }
+
+        /* Polaroid Photo Frames & Washi Tape */
+        .polaroid {
+            position: relative;
+            background: #ffffff;
+            padding: 8px 8px 20px 8px;
+            border-radius: 6px;
+            box-shadow: 0 12px 26px rgba(176, 86, 112, 0.18);
+            border: 1px solid #ffe5ec;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05) !important;
+            box-shadow: 0 18px 34px rgba(176, 86, 112, 0.28);
+            z-index: 20;
+        }
+
+        .polaroid-left {
+            transform: rotate(-5.5deg);
+        }
+
+        .polaroid-right {
+            transform: rotate(4.5deg);
+        }
+
+        /* Patterned Pastel Washi Tape */
+        .washi-tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 58px;
+            height: 20px;
+            z-index: 25;
+            opacity: 0.9;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .washi-pink {
+            background-color: #ffb3c6;
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 9px 9px;
+            border-left: 2px dashed rgba(255,255,255,0.6);
+            border-right: 2px dashed rgba(255,255,255,0.6);
+        }
+
+        .washi-peach {
+            background-color: #ffd6a5;
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 9px 9px;
+            transform: translateX(-50%) rotate(3deg);
+            border-left: 2px dashed rgba(255,255,255,0.6);
+            border-right: 2px dashed rgba(255,255,255,0.6);
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            position: relative;
+            background: #ffffff;
+            border: 2.5px solid #e6b8c4;
+            box-shadow: 0 6px 16px rgba(255, 117, 143, 0.14);
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 9px 12px 9px 0;
+            border-style: solid;
+            border-color: transparent #e6b8c4 transparent transparent;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 7px 10px 7px 0;
+            border-style: solid;
+            border-color: transparent #ffffff transparent transparent;
+        }
+
+        /* Glossy Pink Yes Button */
+        .btn-yes {
+            background: linear-gradient(180deg, #ff7aa0 0%, #ff477e 55%, #e6396b 100%);
+            border: 3px solid #ffffff;
+            box-shadow:
+                0 6px 0 #c92a57,
+                0 12px 24px rgba(255, 71, 126, 0.35),
+                inset 0 3px 6px rgba(255, 255, 255, 0.55);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 14%;
+            right: 14%;
+            height: 36%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .btn-yes:active {
+            transform: translateY(3px) scale(0.98) !important;
+            box-shadow:
+                0 3px 0 #c92a57,
+                0 6px 12px rgba(255, 71, 126, 0.28);
+        }
+
+        /* Cream/Beige No Button */
+        .btn-no {
+            background: linear-gradient(180deg, #fff5eb 0%, #f5dfd3 100%);
+            border: 2.5px solid #d9b5a3;
+            color: #6b4c3d;
+            box-shadow: 0 5px 12px rgba(130, 88, 69, 0.14);
+            transition: left 0.24s cubic-bezier(0.25, 1, 0.5, 1), top 0.24s cubic-bezier(0.25, 1, 0.5, 1), transform 0.15s;
+        }
+
+        /* Animations */
         .hearts-container {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
@@ -36,406 +200,229 @@
         .bg-heart {
             position: absolute;
             bottom: -10vh;
-            color: #ff8fa3;
-            opacity: 0.4;
+            opacity: 0.45;
             animation: floatUp linear infinite;
             user-select: none;
         }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.5;
-            }
-            85% {
-                opacity: 0.5;
-            }
-            100% {
-                transform: translateY(-115vh) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.5; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(1.15); opacity: 0; }
         }
 
-        /* Cute Bear Animations */
-        @keyframes gentleBounce {
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        @keyframes happyBounce {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-8px); }
         }
 
-        @keyframes sadWobble {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-3deg); }
-            75% { transform: rotate(3deg); }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+            50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
         }
 
-        @keyframes tearDrop {
-            0% { transform: translateY(0) scale(0.8); opacity: 0; }
-            30% { opacity: 1; }
-            100% { transform: translateY(18px) scale(1.1); opacity: 0; }
-        }
+        .bear-sway { animation: gentleSway 2.8s ease-in-out infinite; transform-origin: bottom center; }
+        .bear-bounce { animation: happyBounce 1.1s ease-in-out infinite; transform-origin: bottom center; }
+        .sparkle { animation: twinkle 2s ease-in-out infinite; }
 
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-
-        .bear-sad {
-            animation: sadWobble 2.5s ease-in-out infinite;
-            transform-origin: bottom center;
-        }
-
-        .bear-happy {
-            animation: gentleBounce 1.2s ease-in-out infinite;
-            transform-origin: bottom center;
-        }
-
-        .tear {
-            animation: tearDrop 2s ease-in infinite;
-        }
-
-        .tear-delay {
-            animation: tearDrop 2s ease-in 1s infinite;
-        }
-
-        .heart-beat {
-            animation: pulseHeart 1s ease-in-out infinite;
-            transform-origin: center;
-        }
-
-        /* Card styling */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 2px solid rgba(255, 192, 203, 0.6);
-            box-shadow: 0 20px 50px rgba(255, 117, 143, 0.22);
-        }
-
-        /* Button transitions */
-        #yesBtn {
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
-        }
-
-        #noBtn {
-            transition: left 0.2s cubic-bezier(0.25, 1, 0.5, 1), top 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.15s;
-        }
-
-        /* Celebratory confetti & hearts */
         .confetti {
             position: fixed;
             pointer-events: none;
-            z-index: 50;
+            z-index: 60;
             animation: confettiFall linear forwards;
         }
 
         @keyframes confettiFall {
-            0% {
-                transform: translateY(-20px) rotate(0deg) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(110vh) rotate(720deg) scale(0.6);
-                opacity: 0;
-            }
+            0% { transform: translateY(-25px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(112vh) rotate(720deg) scale(0.65); opacity: 0; }
         }
 
-        /* Smooth fade transition for screen switch */
         .fade-in {
-            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.92) translateY(12px); }
+            from { opacity: 0; transform: scale(0.94) translateY(12px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
     </style>
 </head>
-<body class="flex items-center justify-center p-4 sm:p-6 select-none">
+<body class="flex items-center justify-center p-3 sm:p-6 select-none relative">
 
-    <!-- Floating Background Hearts -->
+    <!-- Subtle Floating Hearts Background -->
     <div id="heartsContainer" class="hearts-container"></div>
 
-    <!-- Main Card -->
-    <main class="glass-card relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-8 text-center">
-        
-        <!-- Screen 1: Apology Screen -->
-        <div id="apologyScreen" class="fade-in flex flex-col items-center">
-            <!-- Cute Sad Bear Inline SVG -->
-            <div class="w-40 h-40 sm:w-44 sm:h-44 mb-2 flex items-center justify-center">
-                <svg viewBox="0 0 200 200" class="w-full h-full bear-sad" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Soft Shadow -->
-                    <ellipse cx="100" cy="175" rx="52" ry="10" fill="#f9d5df" />
-                    <!-- Ears -->
-                    <circle cx="55" cy="60" r="22" fill="#e6be9a" />
-                    <circle cx="55" cy="60" r="12" fill="#f7cad0" />
-                    <circle cx="145" cy="60" r="22" fill="#e6be9a" />
-                    <circle cx="145" cy="60" r="12" fill="#f7cad0" />
-                    <!-- Body -->
-                    <ellipse cx="100" cy="145" rx="46" ry="34" fill="#e6be9a" />
-                    <ellipse cx="100" cy="148" rx="28" ry="22" fill="#fff0e5" />
-                    <!-- Head -->
-                    <ellipse cx="100" cy="95" rx="58" ry="48" fill="#e6be9a" />
-                    <!-- Muzzle -->
-                    <ellipse cx="100" cy="110" rx="24" ry="17" fill="#fff0e5" />
-                    <!-- Rosy Cheeks -->
-                    <ellipse cx="62" cy="108" rx="11" ry="7" fill="#ff99ac" opacity="0.6" />
-                    <ellipse cx="138" cy="108" rx="11" ry="7" fill="#ff99ac" opacity="0.6" />
-                    <!-- Pleading Sad Eyebrows -->
-                    <path d="M62 78 Q72 72 80 78" stroke="#6b4423" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(-12 71 75)" />
-                    <path d="M120 78 Q128 72 138 78" stroke="#6b4423" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(12 129 75)" />
-                    <!-- Big Puppy Eyes -->
-                    <circle cx="72" cy="92" r="9.5" fill="#4a2e19" />
-                    <circle cx="69" cy="89" r="3.5" fill="#ffffff" />
-                    <circle cx="75" cy="95" r="1.5" fill="#ffffff" />
-                    <circle cx="128" cy="92" r="9.5" fill="#4a2e19" />
-                    <circle cx="125" cy="89" r="3.5" fill="#ffffff" />
-                    <circle cx="131" cy="95" r="1.5" fill="#ffffff" />
-                    <!-- Animated Tears -->
-                    <path class="tear" d="M64 100 Q60 107 64 111 Q68 107 64 100Z" fill="#7bdff2" />
-                    <path class="tear-delay" d="M136 100 Q132 107 136 111 Q140 107 136 100Z" fill="#7bdff2" />
-                    <!-- Nose & Sad Mouth -->
-                    <ellipse cx="100" cy="105" rx="6.5" ry="5" fill="#4a2e19" />
-                    <path d="M92 117 Q100 112 108 117" stroke="#4a2e19" stroke-width="3" fill="none" stroke-linecap="round" />
-                    <!-- Paws holding together apologetically -->
-                    <ellipse cx="83" cy="145" rx="13" ry="11" fill="#d9ab82" />
-                    <ellipse cx="117" cy="145" rx="13" ry="11" fill="#d9ab82" />
-                    <!-- Tiny broken/pleading heart between paws -->
-                    <path d="M100 143 C97 137 89 138 91 145 C92 149 100 154 100 154 C100 154 108 149 109 145 C111 138 103 137 100 143Z" fill="#ff758f" />
-                </svg>
-            </div>
+    <!-- Main Pastel Poster Card -->
+    <main id="posterCard" class="poster-card relative z-10 w-full max-w-md sm:max-w-lg rounded-[34px] px-4 py-6 sm:px-8 sm:py-8 text-center my-4 overflow-visible">
 
-            <!-- Heading -->
-            <h1 class="text-2xl sm:text-3xl font-bold text-[#d6336c] mb-3 leading-snug">
-                ကိုကို့ ခလေးလေးယေ...<br>စိတ်ဆိုးပြေပါတော့နော် 🥺
+        <!-- Cute Corner Flower Accents -->
+        <div class="pointer-events-none select-none absolute -top-3 -left-2 text-2xl sm:text-3xl sparkle">💗</div>
+        <div class="pointer-events-none select-none absolute -top-2 -right-2 text-2xl sm:text-3xl sparkle" style="animation-delay: 0.6s;">💖</div>
+        <div class="pointer-events-none select-none absolute bottom-3 left-3 text-xl opacity-80">🌸</div>
+        <div class="pointer-events-none select-none absolute bottom-3 right-3 text-xl opacity-80">🌼</div>
+
+        <!-- Hidden File Inputs for Live Preview Photo Upload -->
+        <input type="file" id="uploadPhoto1" accept="image/*" class="hidden">
+        <input type="file" id="uploadPhoto2" accept="image/*" class="hidden">
+
+        <!-- Header Section -->
+        <header class="mb-5 sm:mb-6">
+            <h1 class="bubbly-title text-3xl sm:text-4xl leading-snug mb-2">
+                ကိုကို့ ခလေးလေးယေ
             </h1>
 
-            <!-- Subtext -->
-            <p class="text-[#6d4c5c] text-base sm:text-lg leading-relaxed mb-8 px-1">
-                ကိုကိုမှားသွားပါတယ်ဗျာ... နောက်တစ်ခါ မဖြစ်စေရပါဘူး။ စိတ်ပြေပြီလားဟင်?
-            </p>
+            <div class="flex items-center justify-center gap-2 sm:gap-3 mt-1">
+                <!-- Left Mini Smiling Bear SVG -->
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bear-sway" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="28" cy="30" r="13" fill="#c9936d" />
+                    <circle cx="28" cy="30" r="7" fill="#f7cad0" />
+                    <circle cx="72" cy="30" r="13" fill="#c9936d" />
+                    <circle cx="72" cy="30" r="7" fill="#f7cad0" />
+                    <ellipse cx="50" cy="54" rx="34" ry="29" fill="#d9a57e" />
+                    <ellipse cx="50" cy="61" rx="14" ry="10" fill="#fff0e5" />
+                    <ellipse cx="29" cy="59" rx="7" ry="4.5" fill="#ff99ac" opacity="0.65" />
+                    <ellipse cx="71" cy="59" rx="7" ry="4.5" fill="#ff99ac" opacity="0.65" />
+                    <circle cx="37" cy="49" r="3.8" fill="#4a2e19" />
+                    <circle cx="63" cy="49" r="3.8" fill="#4a2e19" />
+                    <ellipse cx="50" cy="58" rx="4" ry="3" fill="#4a2e19" />
+                    <path d="M44 64 Q50 69 56 64" stroke="#4a2e19" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                </svg>
 
-            <!-- Buttons Area -->
-            <div class="flex items-center justify-center gap-4 w-full min-h-[56px]">
-                <button 
-                    id="yesBtn"
-                    class="px-6 py-3 bg-gradient-to-r from-[#ff6b8b] to-[#ff477e] hover:from-[#ff5c7f] hover:to-[#f73872] text-white font-bold text-base sm:text-lg rounded-2xl shadow-lg shadow-pink-300/60 active:scale-95 cursor-pointer z-20 whitespace-nowrap"
-                >
-                    စိတ်ပြေပြီ 💖
-                </button>
+                <div class="text-[#4a2e2e] font-bold text-base sm:text-xl leading-snug">
+                    <p>စိတ်မဆိုးပါနဲ့တော့နော်...</p>
+                    <p class="text-[#6b4444]">တောင်းပန်ပါတယ် <span class="text-amber-400">✨</span></p>
+                </div>
 
-                <button 
-                    id="noBtn"
-                    class="px-5 py-3 bg-white/90 text-[#7a6b73] border-2 border-[#e5d5dc] hover:border-[#ffb3c1] font-semibold text-base sm:text-lg rounded-2xl shadow-sm cursor-pointer z-30 whitespace-nowrap"
-                >
-                    မပြေဘူး 😤
-                </button>
-            </div>
-        </div>
-
-        <!-- Screen 2: Success Screen (Hidden Initially) -->
-        <div id="successScreen" class="hidden flex-col items-center">
-            <!-- Cute Happy Blushing Bear SVG -->
-            <div class="w-44 h-44 sm:w-48 sm:h-48 mb-2 flex items-center justify-center">
-                <svg viewBox="0 0 200 200" class="w-full h-full bear-happy" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Floating Little Hearts -->
-                    <g class="heart-beat">
-                        <path d="M38 62 C33 52 20 55 23 65 C25 72 38 80 38 80 C38 80 51 72 53 65 C56 55 43 52 38 62Z" fill="#ff477e" opacity="0.85"/>
-                        <path d="M164 56 C160 48 150 50 152 58 C154 63 164 70 164 70 C164 70 174 63 176 58 C178 50 168 48 164 56Z" fill="#ff758f" opacity="0.9"/>
-                    </g>
-                    <!-- Soft Shadow -->
-                    <ellipse cx="100" cy="178" rx="52" ry="10" fill="#f9d5df" />
-                    <!-- Ears -->
-                    <circle cx="56" cy="58" r="22" fill="#e6be9a" />
-                    <circle cx="56" cy="58" r="12" fill="#f7cad0" />
-                    <circle cx="144" cy="58" r="22" fill="#e6be9a" />
-                    <circle cx="144" cy="58" r="12" fill="#f7cad0" />
-                    <!-- Body -->
-                    <ellipse cx="100" cy="145" rx="48" ry="35" fill="#e6be9a" />
-                    <ellipse cx="100" cy="148" rx="28" ry="22" fill="#fff0e5" />
-                    <!-- Head -->
-                    <ellipse cx="100" cy="94" rx="58" ry="48" fill="#e6be9a" />
-                    <!-- Muzzle -->
-                    <ellipse cx="100" cy="109" rx="24" ry="17" fill="#fff0e5" />
-                    <!-- Bright Rosy Blush -->
-                    <ellipse cx="60" cy="106" rx="13" ry="8" fill="#ff758f" opacity="0.7" />
-                    <ellipse cx="140" cy="106" rx="13" ry="8" fill="#ff758f" opacity="0.7" />
-                    <!-- Happy Curved Eyes -->
-                    <path d="M62 91 Q72 79 82 91" stroke="#4a2e19" stroke-width="4.5" fill="none" stroke-linecap="round" />
-                    <path d="M118 91 Q128 79 138 91" stroke="#4a2e19" stroke-width="4.5" fill="none" stroke-linecap="round" />
-                    <!-- Nose & Big Smile -->
-                    <ellipse cx="100" cy="103" rx="6.5" ry="5" fill="#4a2e19" />
-                    <path d="M88 112 Q100 124 112 112" stroke="#4a2e19" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                    <!-- Arms hugging a big heart -->
-                    <ellipse cx="70" cy="143" rx="15" ry="12" fill="#d9ab82" transform="rotate(-18 70 143)" />
-                    <ellipse cx="130" cy="143" rx="15" ry="12" fill="#d9ab82" transform="rotate(18 130 143)" />
-                    <!-- Big Heart Being Hugged -->
-                    <g class="heart-beat">
-                        <path d="M100 133 C92 118 68 122 72 142 C75 156 100 170 100 170 C100 170 125 156 128 142 C132 122 108 118 100 133Z" fill="#ff477e" />
-                        <ellipse cx="86" cy="134" rx="5" ry="3" fill="#ffffff" opacity="0.45" transform="rotate(-25 86 134)"/>
-                    </g>
+                <!-- Right Mini Smiling Bear SVG -->
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bear-sway" style="animation-delay: 0.7s;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="28" cy="30" r="13" fill="#c9936d" />
+                    <circle cx="28" cy="30" r="7" fill="#f7cad0" />
+                    <circle cx="72" cy="30" r="13" fill="#c9936d" />
+                    <circle cx="72" cy="30" r="7" fill="#f7cad0" />
+                    <ellipse cx="50" cy="54" rx="34" ry="29" fill="#d9a57e" />
+                    <ellipse cx="50" cy="61" rx="14" ry="10" fill="#fff0e5" />
+                    <ellipse cx="29" cy="59" rx="7" ry="4.5" fill="#ff99ac" opacity="0.65" />
+                    <ellipse cx="71" cy="59" rx="7" ry="4.5" fill="#ff99ac" opacity="0.65" />
+                    <circle cx="37" cy="49" r="3.8" fill="#4a2e19" />
+                    <circle cx="63" cy="49" r="3.8" fill="#4a2e19" />
+                    <ellipse cx="50" cy="58" rx="4" ry="3" fill="#4a2e19" />
+                    <path d="M44 64 Q50 69 56 64" stroke="#4a2e19" stroke-width="2.5" fill="none" stroke-linecap="round" />
                 </svg>
             </div>
+        </header>
 
-            <!-- Success Heading -->
-            <h1 class="text-2xl sm:text-3xl font-bold text-[#d6336c] mb-3 leading-snug">
-                yayy! ကျေးဇူးပါ ကိုကို့ ခလေးလေးယေ 🥰
-            </h1>
+        <!-- Two Tilted Polaroid Photo Frames (Always visible on both Apology & Success screens) -->
+        <section class="flex items-center justify-center gap-3 sm:gap-5 mb-7 px-1">
 
-            <!-- Success Message -->
-            <p class="text-[#6d4c5c] text-base sm:text-lg leading-relaxed mb-8 px-1">
-                စိတ်ပြေပေးလို့ အရမ်းချစ်တယ်နော်။ မုန့်အများကြီး ဝယ်ကျွေးမယ်။ ❤️
-            </p>
+            <!-- Left Polaroid -->
+            <div class="polaroid polaroid-left w-[47%] max-w-[195px]" onclick="document.getElementById('uploadPhoto1').click()" title="ပုံရွေးရန် နှိပ်ပါ">
+                <div class="washi-tape washi-pink"></div>
+                <div class="relative w-full aspect-square rounded-sm overflow-hidden bg-gradient-to-br from-[#ffe5ec] to-[#ffc2d1] flex items-center justify-center group">
+                    <img
+                        id="imgPhoto1"
+                        src="photo1.jpg"
+                        alt="You & Me"
+                        class="w-full h-full object-cover object-center relative z-10"
+                        onerror="this.style.display='none'; document.getElementById('placeholder1').style.display='flex';"
+                    >
+                    <div id="placeholder1" class="hidden absolute inset-0 flex-col items-center justify-center text-[#c9184a] p-2">
+                        <span class="text-3xl mb-1">📸</span>
+                        <span class="text-xs font-bold leading-tight">ပုံရွေးရန် / Upload</span>
+                        <span class="text-[10px] opacity-75 mt-0.5">(photo1.jpg)</span>
+                    </div>
+                    <!-- Hover Overlay for Uploading -->
+                    <div class="absolute inset-0 bg-black/35 text-white text-[11px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                        ပုံပြောင်းရန် နှိပ်ပါ
+                    </div>
+                </div>
+                <p class="handwritten text-xl sm:text-2xl font-bold text-[#4a2e2e] mt-2 leading-none">
+                    💕 You &amp; Me 💕
+                </p>
+            </div>
 
-            <!-- Replay Button -->
-            <button 
-                id="replayBtn"
-                class="px-6 py-2.5 bg-white/90 hover:bg-pink-50 text-[#d6336c] border-2 border-[#ffc2d1] font-semibold text-sm sm:text-base rounded-2xl shadow-sm transition active:scale-95 cursor-pointer"
-            >
-                ပြန်စမ်းကြည့်မယ် 🔄
-            </button>
-        </div>
+            <!-- Right Polaroid -->
+            <div class="polaroid polaroid-right w-[47%] max-w-[195px]" onclick="document.getElementById('uploadPhoto2').click()" title="ပုံရွေးရန် နှိပ်ပါ">
+                <div class="washi-tape washi-peach"></div>
+                <div class="relative w-full aspect-square rounded-sm overflow-hidden bg-gradient-to-br from-[#fff0f3] to-[#ffd6e0] flex items-center justify-center group">
+                    <img
+                        id="imgPhoto2"
+                        src="photo2.jpg"
+                        alt="Happy Times"
+                        class="w-full h-full object-cover object-center relative z-10"
+                        onerror="this.style.display='none'; document.getElementById('placeholder2').style.display='flex';"
+                    >
+                    <div id="placeholder2" class="hidden absolute inset-0 flex-col items-center justify-center text-[#c9184a] p-2">
+                        <span class="text-3xl mb-1">🐻</span>
+                        <span class="text-xs font-bold leading-tight">ပုံရွေးရန် / Upload</span>
+                        <span class="text-[10px] opacity-75 mt-0.5">(photo2.jpg)</span>
+                    </div>
+                    <!-- Hover Overlay for Uploading -->
+                    <div class="absolute inset-0 bg-black/35 text-white text-[11px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                        ပုံပြောင်းရန် နှိပ်ပါ
+                    </div>
+                </div>
+                <p class="handwritten text-xl sm:text-2xl font-bold text-[#4a2e2e] mt-2 leading-none">
+                    Happy Times 🐻
+                </p>
+            </div>
 
-    </main>
+        </section>
 
-    <script>
-        const apologyScreen = document.getElementById('apologyScreen');
-        const successScreen = document.getElementById('successScreen');
-        const yesBtn = document.getElementById('yesBtn');
-        const noBtn = document.getElementById('noBtn');
-        const replayBtn = document.getElementById('replayBtn');
-        const heartsContainer = document.getElementById('heartsContainer');
+        <!-- Screen 1: Apology Interactive Section -->
+        <div id="apologySection" class="fade-in">
 
-        // Cute begging messages for the escaping 'No' button
-        const noTexts = [
-            "မနှိပ်ပါနဲ့",
-            "တကယ်ကြီးလား?",
-            "စိတ်ဆိုးပြေပါနော်",
-            "ပြန်စဉ်းစားပါဦး",
-            "ချစ်တယ်လေ",
-            "ဟင့်... မပြေးနဲ့လေ"
-        ];
+            <!-- Apologetic Bear Holding Flower + Speech Bubble -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6 px-1">
 
-        let dodgeCount = 0;
-        let yesScale = 1;
-        let lastTextIndex = -1;
+                <!-- Cute Brown Apologetic Bear SVG holding a Pink Flower -->
+                <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+                    <svg viewBox="0 0 180 180" class="w-full h-full bear-sway" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ears -->
+                        <circle cx="48" cy="48" r="19" fill="#c9936d" />
+                        <circle cx="48" cy="48" r="10" fill="#f7cad0" />
+                        <circle cx="132" cy="48" r="19" fill="#c9936d" />
+                        <circle cx="132" cy="48" r="10" fill="#f7cad0" />
+                        <!-- Body -->
+                        <ellipse cx="90" cy="136" rx="42" ry="32" fill="#d9a57e" />
+                        <ellipse cx="90" cy="140" rx="24" ry="20" fill="#fff0e5" />
+                        <!-- Head -->
+                        <ellipse cx="90" cy="84" rx="52" ry="44" fill="#d9a57e" />
+                        <!-- Muzzle -->
+                        <ellipse cx="90" cy="98" rx="21" ry="15" fill="#fff0e5" />
+                        <!-- Rosy Cheeks -->
+                        <ellipse cx="55" cy="97" rx="10" ry="6.5" fill="#ff99ac" opacity="0.65" />
+                        <ellipse cx="125" cy="97" rx="10" ry="6.5" fill="#ff99ac" opacity="0.65" />
+                        <!-- Pleading Eyes -->
+                        <path d="M58 76 Q66 69 74 75" stroke="#5c3820" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                        <path d="M106 75 Q114 69 122 76" stroke="#5c3820" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                        <circle cx="66" cy="84" r="6" fill="#4a2e19" />
+                        <circle cx="64" cy="82" r="2.2" fill="#ffffff" />
+                        <circle cx="114" cy="84" r="6" fill="#4a2e19" />
+                        <circle cx="112" cy="82" r="2.2" fill="#ffffff" />
+                        <!-- Nose & Cute Mouth -->
+                        <ellipse cx="90" cy="93" rx="6" ry="4.5" fill="#4a2e19" />
+                        <path d="M84 103 Q90 99 96 103" stroke="#4a2e19" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                        <!-- Paws -->
+                        <ellipse cx="74" cy="134" rx="12" ry="10" fill="#c9936d" />
+                        <ellipse cx="106" cy="134" rx="12" ry="10" fill="#c9936d" />
+                        <!-- Pink Flower Held by Bear -->
+                        <g transform="translate(115, 118) rotate(22)">
+                            <path d="M0 0 L0 36" stroke="#5ea864" stroke-width="4" stroke-linecap="round" />
+                            <ellipse cx="-6" cy="22" rx="7" ry="3.5" fill="#7ec483" transform="rotate(-30 -6 22)" />
+                            <circle cx="0" cy="-7" r="7" fill="#ff7aa0" />
+                            <circle cx="7" cy="-2" r="7" fill="#ff7aa0" />
+                            <circle cx="5" cy="6" r="7" fill="#ff7aa0" />
+                            <circle cx="-5" cy="6" r="7" fill="#ff7aa0" />
+                            <circle cx="-7" cy="-2" r="7" fill="#ff7aa0" />
+                            <circle cx="0" cy="0" r="5" fill="#ffd166" />
+                        </g>
+                    </svg>
+                </div>
 
-        // Create continuous floating background hearts
-        function createBackgroundHearts() {
-            const heartSymbols = ['💖', '💗', '💓', '💕', '🩷', '🤍'];
-            for (let i = 0; i < 16; i++) {
-                const heart = document.createElement('span');
-                heart.classList.add('bg-heart');
-                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
-                heart.style.animationDuration = (Math.random() * 7 + 8) + 's';
-                heart.style.animationDelay = (Math.random() * 8) + 's';
-                heartsContainer.appendChild(heart);
-            }
-        }
-
-        // Move the 'No' button to a random safe position inside the viewport
-        function moveNoButton(e) {
-            if (e && e.type === 'touchstart') {
-                e.preventDefault(); // Prevent accidental click on mobile touch
-            }
-
-            dodgeCount++;
-
-            // Pick a random begging text (avoid immediate repeat)
-            let randomIndex;
-            do {
-                randomIndex = Math.floor(Math.random() * noTexts.length);
-            } while (randomIndex === lastTextIndex && noTexts.length > 1);
-            lastTextIndex = randomIndex;
-            noBtn.textContent = noTexts[randomIndex];
-
-            // Slightly grow the 'Yes' button each time
-            yesScale = Math.min(yesScale + 0.08, 1.55);
-            yesBtn.style.transform = `scale(${yesScale})`;
-
-            // Switch 'No' button to fixed positioning so it can jump freely within viewport
-            if (noBtn.style.position !== 'fixed') {
-                noBtn.style.position = 'fixed';
-            }
-
-            const padding = 20;
-            const btnWidth = noBtn.offsetWidth || 120;
-            const btnHeight = noBtn.offsetHeight || 48;
-
-            const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
-            const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
-
-            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
-            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
-
-            noBtn.style.left = `${randomX}px`;
-            noBtn.style.top = `${randomY}px`;
-        }
-
-        // Trigger celebratory shower of hearts & confetti
-        function launchCelebration() {
-            const symbols = ['💖', '💕', '🎉', '✨', '🩷', '❤️', '🌸', '🥰'];
-            const totalParticles = 60;
-
-            for (let i = 0; i < totalParticles; i++) {
-                setTimeout(() => {
-                    const el = document.createElement('div');
-                    el.classList.add('confetti');
-                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                    el.style.left = Math.random() * 100 + 'vw';
-                    el.style.top = '-25px';
-                    el.style.fontSize = (Math.random() * 20 + 16) + 'px';
-                    el.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
-                    document.body.appendChild(el);
-
-                    // Clean up DOM element after animation finishes
-                    setTimeout(() => {
-                        el.remove();
-                    }, 5200);
-                }, i * 50);
-            }
-        }
-
-        // Handle 'No' button events (desktop hover/click & mobile touch)
-        noBtn.addEventListener('mouseenter', moveNoButton);
-        noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
-        noBtn.addEventListener('click', moveNoButton);
-
-        // Handle 'Yes' button click
-        yesBtn.addEventListener('click', () => {
-            apologyScreen.classList.add('hidden');
-            noBtn.style.display = 'none';
-            successScreen.classList.remove('hidden');
-            successScreen.classList.add('flex', 'fade-in');
-            launchCelebration();
-        });
-
-        // Handle Replay button click
-        replayBtn.addEventListener('click', () => {
-            dodgeCount = 0;
-            yesScale = 1;
-            lastTextIndex = -1;
-
-            yesBtn.style.transform = 'scale(1)';
-            noBtn.textContent = 'မပြေဘူး 😤';
-            noBtn.style.position = '';
-            noBtn.style.left = '';
-            noBtn.style.top = '';
-            noBtn.style.display = '';
-
-            successScreen.classList.add('hidden');
-            successScreen.classList.remove('flex', 'fade-in');
-            apologyScreen.classList.remove('hidden');
-            apologyScreen.classList.add('fade-in');
-        });
-
-        // Initialize background hearts on load
-        window.addEventListener('load', createBackgroundHearts);
-    </script>
-</body>
-</html>
-```
+                <!-- Sp
